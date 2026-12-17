@@ -1,0 +1,31 @@
+<?php
+  $this->assetManager()->appendStyleLink('vendor/timeline.css');
+  $this->assetManager()->appendScriptLink('vendor/timeline.js');
+  $this->assetManager()->appendScriptLink('finna-timeline.js');
+?>
+
+<div class="finna-timeline">
+    <div
+        id="<?=$this->escapeHtmlAttr($this->id)?>"
+        data-timeline-container
+        data-timeline-api-url="<?=$this->escapeHtmlAttr($this->url ?? '')?>"
+        class="finna-timeline__container"
+        style="height:800px;"
+    ></div>
+</div>
+<?php 
+  $searchQuery = json_encode($this->query ?? '');
+  $url = json_encode($this->url ?? '');
+  $timelineId = json_encode($this->id);
+?>
+<?php
+  $script = <<<JS
+    $(document).ready(function() {
+      var searchQuery = {$searchQuery};
+      var url = {$url};
+      var timelineId = {$timelineId};
+      finna.timeline.init(timelineId, searchQuery, $url, { limit: 50, imagesOnly: true });
+    });
+  JS;
+  echo $this->assetManager()->outputInlineScriptString($script);
+?>
